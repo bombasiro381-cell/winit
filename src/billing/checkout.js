@@ -1,3 +1,5 @@
 export function applyPromo(order, promo) {
-  return order.totalCents - promo.discountCents;
+  // Guard against undefined or null promo objects to avoid TypeError
+  const discount = promo?.discountCents ?? 0;
+  return order.totalCents - discount;
 }
